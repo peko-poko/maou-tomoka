@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大魔王・トモカジャイアンの野望</title><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#3b2466,#101326 65%);color:#fff;font-family:system-ui,'Yu Gothic',sans-serif;text-align:center}main{max-width:1160px;margin:auto;padding:14px}h1{font-size:clamp(27px,6vw,43px);margin:12px 0 4px;color:#ffd36b;text-shadow:0 3px 15px #c3478a}p{line-height:1.6}.sub{color:#d9c8fa}.hud{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;background:#ffffff14;border:1px solid #ffffff35;border-radius:12px;padding:10px;margin:12px 0;font-weight:bold}canvas{display:block;width:100%;max-width:560px;margin:0 auto;border:2px solid #a98bff;border-radius:12px;background:#141e39;touch-action:none}button{border:0;border-radius:10px;padding:12px 20px;font-weight:800;font-size:16px;background:#ffd36b;color:#271b41;cursor:pointer;margin:8px}button:hover{background:#ffe9a9}button:focus-visible{outline:3px solid #65f1fa;outline-offset:3px}.panel{background:#201c3e;border:1px solid #9c85c6;border-radius:16px;padding:16px;margin:0;max-width:none;min-height:150px}.panel h2{color:#ffdf86;margin:0 0 10px}.dialogue{white-space:pre-line;line-height:1.85;min-height:75px}.hint{font-size:13px;color:#d4c8e8}.hidden{display:none}#status{min-height:1.6em;color:#ffdf86;font-weight:bold}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-.game-layout{display:grid;grid-template-columns:minmax(0,560px) minmax(300px,1fr);gap:18px;align-items:start;margin:12px auto}.game-column,.story-column{min-width:0}.story-column{text-align:left}.story-column .panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.story-column button{display:block;margin:16px auto 0}.story-column #sound{width:100%;max-width:360px;margin:14px auto 0}.game-column canvas{aspect-ratio:560/540}.story-column .dialogue{font-size:15px}@media(max-width:800px){.game-layout{grid-template-columns:minmax(0,1fr)}.story-column .panel{position:static;max-height:none}.story-column{text-align:left}}</style></head><body><main><h1>👑 大魔王・トモカジャイアンの野望</h1><div class="hud"><span id="stage">ステージ 1 / 3</span><span>⭐ スコア <span id="score">0</span></span><span>❤️ ライフ <span id="lives">3</span></span></div><div class="game-layout"><div class="game-column"><canvas id="game" width="560" height="540" aria-label="ブロック崩しのゲーム画面"></canvas></div><div class="story-column"><div id="panel" class="panel"><h2 id="heading">プロローグ</h2><div id="dialogue" class="dialogue"></div><button id="next" type="button">冒険を始める</button></div><button id="sound" type="button" aria-pressed="true">🔊 ピアノBGM・効果音 ON</button></div></div><p id="status" aria-live="polite"></p><p class="hint">操作：マウス・左右矢印キー・タッチでバーを移動。スペースキーで一時停止／再開。</p></main><script>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#3b2466,#101326 65%);color:#fff;font-family:system-ui,'Yu Gothic',sans-serif;text-align:center}main{max-width:1160px;margin:auto;padding:14px}h1{font-size:clamp(27px,6vw,43px);margin:12px 0 4px;color:#ffd36b;text-shadow:0 3px 15px #c3478a}p{line-height:1.6}.sub{color:#d9c8fa}.hud{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;background:#ffffff14;border:1px solid #ffffff35;border-radius:12px;padding:10px;margin:12px 0;font-weight:bold}canvas{display:block;width:100%;max-width:560px;margin:0 auto;border:2px solid #a98bff;border-radius:12px;background:#141e39;touch-action:none}button{border:0;border-radius:10px;padding:12px 20px;font-weight:800;font-size:16px;background:#ffd36b;color:#271b41;cursor:pointer;margin:8px}button:hover{background:#ffe9a9}button:focus-visible{outline:3px solid #65f1fa;outline-offset:3px}.panel{background:#201c3e;border:1px solid #9c85c6;border-radius:16px;padding:16px;margin:0;max-width:none;min-height:150px}.panel h2{color:#ffdf86;margin:0 0 10px}.dialogue{white-space:pre-line;line-height:1.85;min-height:75px}.hint{font-size:13px;color:#d4c8e8}.hidden{display:none!important}#status{min-height:1.6em;color:#ffdf86;font-weight:bold}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.game-layout{display:grid;grid-template-columns:minmax(0,560px) minmax(300px,1fr);gap:18px;align-items:start;margin:12px auto}.game-column,.story-column{min-width:0}.story-column{text-align:left}.story-column .panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.story-column button{display:block;margin:16px auto 0}.story-column #sound{width:100%;max-width:360px;margin:14px auto 0}.game-column canvas{aspect-ratio:560/540}.story-column .dialogue{font-size:15px}@media(max-width:800px){.game-layout{grid-template-columns:minmax(0,1fr)}.story-column .panel{position:static;max-height:none}.story-column{text-align:left}}.story-heading-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.story-heading-row h2{margin:0!important}.story-heading-row #skipStory{margin:0;padding:7px 10px;font-size:13px;background:#a9e8ed;color:#14243d}.story-heading-row #skipStory[hidden]{display:none!important}</style></head><body><main><h1>👑 大魔王・トモカジャイアンの野望</h1><div class="hud"><span id="stage">ステージ 1 / 3</span><span>⭐ スコア <span id="score">0</span></span><span>❤️ ライフ <span id="lives">3</span></span></div><div class="game-layout"><div class="game-column"><canvas id="game" width="560" height="540" aria-label="ブロック崩しのゲーム画面"></canvas></div><div class="story-column"><button id="autoStory" type="button">▶スタート（声付き）</button><div id="panel" class="panel"><div class="story-heading-row"><h2 id="heading">プロローグ</h2><button id="skipStory" type="button" hidden>ストーリーを飛ばしてゲーム</button></div><div id="dialogue" class="dialogue"></div><button id="next" type="button" hidden class="hidden"></button></div></div></div><p id="status" aria-live="polite"></p><p class="hint">操作：マウス・左右矢印キー・タッチでバーを移動。スペースキーで一時停止／再開。</p></main><script>
 (()=>{'use strict';const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),stageEl=document.querySelector('#stage'),scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),panel=document.querySelector('#panel'),heading=document.querySelector('#heading'),dialogue=document.querySelector('#dialogue'),next=document.querySelector('#next'),status=document.querySelector('#status');
 const W=560,H=540,levels=[
 {name:'第1章「兄の抵抗」',opponent:'👦 兄',rows:3,cols:7,speed:4.1,paddle:135,hits:1,colors:['#69d6ff','#70e7bb','#a5a0ff'],intro:'兄「この家は僕が守る！ エナジードリンクも冷蔵庫で冷えてるし、準備万端だ！」\nトモカ・ジャイアン「フハハハ！ その元気、まさか缶から出ているのか？」\n兄「違うよ！ もともとほがらかな性格なんだ。缶はおまけ！」\nトモカ・ジャイアン「ならば勝負だ！ 征服後のおやつはプリンに決めた！」\n兄「プリンを勝手に決めるな！ 家族会議を通して！」\n兄「それに、冷蔵庫には僕の名前を書いたゼリーもあるからね」\nトモカ・ジャイアン「名前を書けば安全だと思ったか？ 魔王の辞書に『遠慮』の文字は……あった。今見つけた」\n兄「あるんだ！ じゃあ遠慮して！」\nトモカ・ジャイアン「だが、勝負には遠慮せん！ ボールよ、ブロックを砕け！」',outro:'兄「ま、参りました……！ でも冷蔵庫のエナジードリンクは無事だよね？」\nトモカ・ジャイアン「安心しろ！ 私はプリン派だ！」\n兄「それなら仲良くできそう……いや、家の征服はダメ！」\nトモカ・ジャイアン「次は父だ！ いざ、家計の中枢へ！」\n兄「父さんの弱点は、ラーメンの話を始めると返事が長くなることだよ」\nトモカ・ジャイアン「よし、その間に作戦を立てる！」\n兄「聞いてるふりして、もう麺の話に夢中だ……」'},
@@ -9,9 +9,9 @@ const W=560,H=540,levels=[
 {name:'裏ステージ「真の魔王竜」',opponent:'🐉 真の魔王竜',rows:8,cols:9,speed:4.1,paddle:135,hits:3,colors:['#ffd76a','#e9a9ff','#7fe5ff','#ff83b7'],intro:'トモカ・ジャイアン「まさかコンティニューなしでここまで来るとは……。家族の団結、恐るべし！」\n兄「僕たち、まだ何もしてないよ。応援してただけ」\n父「私は鍋を見張っていた」\n母「私はお茶を入れていたわ」\nトモカ・ジャイアン「それが団結というものだ！ たぶん！」\n魔王竜「ふははは！ 家族の絆など、我がブロック城で粉々にしてくれる！」\n父「その前に、鍋の火を止めたか？」\nトモカ・ジャイアン「止めた！ ……と思う！」\n母「思うだけではだめ。確認してきて」\n魔王竜「戦う前に台所へ走る魔王など聞いたことがないぞ！」\nトモカ・ジャイアン「私も初めて聞いた！ だが火の元確認は大事だ！」\n兄「戻ってきたら、最後の勝負だよ！」',outro:'魔王竜「ば、ばかな……我がブロック城が崩れるとは！」\nトモカ・ジャイアン「勝ったぞ！ これで私は真の魔王だ！」\n母「おめでとう。では真の魔王として、食器を片付けてね」\n魔王竜「我も手伝おう。長い間ここにいたから、皿洗いは得意だ」\n父「じゃあ私はラーメンを作る。プリンは……入れないぞ」\nトモカ・ジャイアン「少しだけなら？」\n全員「だめ！」\nトモカ・ジャイアン「四人の声がそろった！ これが家族の連携攻撃か！」\n兄「魔王、食器を運ぶ係ね」\nトモカ・ジャイアン「了解！ ……ところで、皿は何枚ある？」\n母「数えるところから始めましょう」\nトモカ・ジャイアン「真のエンディングなのに、まだ仕事が続くのかー！」'}
 ];let level=0,score=0,lives=3,mode='intro',raf=0,bricks=[],left=false,right=false,remaining=0,continued=false;
 const paddle={x:212.5,y:505,w:135,h:13};
-let balls=[],items=[],last=0,dropCount=0,pierceLeft=0,bossActive=false,bossHp=0,bossMaxHp=0,bossX=280,bossVX=2.1,bossFlash=0;
+let balls=[],items=[],last=0,dropCount=0,pierceLeft=0,bossActive=false,bossHp=0,bossMaxHp=0,bossX=280,bossVX=2.1,bossFlash=0;let countdownTimer=null,countdownValue=3;let shields=[],shieldElapsed=0,shieldIndex=0;
 const maxBalls=99;
-const soundButton=document.querySelector('#sound');let audioCtx=null,soundOn=true,musicStep=0,musicTimer=null,lastHitSound=0;
+const soundButton=document.createElement('button');let audioCtx=null,soundOn=true,musicStep=0,musicTimer=null,lastHitSound=0;
 function audioReady(){if(!soundOn)return false;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return true;}catch(e){soundOn=false;soundButton.textContent='🔇 音声非対応';return false;}}
 // Piano-like tone with an inharmonic string spectrum, hammer attack, and natural decay.
 function piano(freq,duration=.42,vol=.045,delay=0){if(!audioReady())return;const start=audioCtx.currentTime+delay;const partials=[{r:1,a:1,d:1},{r:2.001,a:.30,d:.72},{r:3.006,a:.13,d:.48},{r:4.015,a:.065,d:.34},{r:5.03,a:.027,d:.24}];for(const p of partials){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';const f=freq*p.r;osc.frequency.setValueAtTime(f*1.008,start);osc.frequency.exponentialRampToValueAtTime(f,start+.045);const peak=Math.max(.0001,vol*p.a);gain.gain.setValueAtTime(.00001,start);gain.gain.exponentialRampToValueAtTime(peak,start+.006);gain.gain.exponentialRampToValueAtTime(Math.max(.00001,peak*.22),start+Math.min(.16,duration*.32));gain.gain.exponentialRampToValueAtTime(.00001,start+duration*p.d);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+duration*p.d+.03);}}function effect(name){if(!soundOn)return;const now=performance.now();if(name==='hit'){if(now-lastHitSound<35)return;lastHitSound=now;piano(523,.20,.035);}else if(name==='paddle')piano(330,.22,.035);else if(name==='item'){piano(659,.32,.06);piano(988,.38,.05,.12);}else if(name==='clear'){// Distinct triumphant piano fanfare on every stage clear.
@@ -39,20 +39,77 @@ function build(){const cfg=levels[level];paddle.w=cfg.paddle;const gap=4,margin=
   ['HHHHHHHHH','HHHHHHHHH','HHSSSSSHH','HSSESESSH','HSSSSSSSH','HSSSNSSSH','HSSMMMSSH','HHSSSSSHH','HHHSSSHHH'],['...WW....','..WWWW...','.WWDDWW..','DDDDEDDFF','.DDDDDDFF','..DDDDDD.','.DDDDDDD.','DD.DD.DD.','D..DD..D.']
   ];
   const palette={H:cfg.colors[0],S:cfg.colors[Math.min(1,cfg.colors.length-1)],E:'#20213c',N:'#f7c0a1',M:'#8d305c','#':'#ffd76a',D:'#55d39b',W:'#9b80ef',F:'#ff934a'};
-  const pattern=patterns[level];bricks=[];
+  const pattern=level===2?patterns[level].slice(0,-1):patterns[level];bricks=[];
   for(let r=0;r<pattern.length;r++)for(let c=0;c<cfg.cols;c++){
     const part=pattern[r][c];if(part==='.')continue;
-    for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++)bricks.push({x:margin+(c*2+dx)*(bw+gap),y:53+(r*2+dy)*20,w:bw,h:bh,hp:cfg.hits,color:palette[part]});
+    for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const x=margin+(c*2+dx)*(bw+gap),y=53+(r*2+dy)*(level===2?18:20);for(let half=0;half<2;half++)bricks.push({x,y:y+half*9,w:bw,h:8,hp:cfg.hits,color:palette[part]});}
   }
-remaining=bricks.length;dropCount=0;bossActive=false;bossHp=0;bossMaxHp=0;bossX=280;bossVX=2.1;bossFlash=0;resetBalls();}
+remaining=bricks.length;dropCount=0;bossActive=false;bossHp=0;bossMaxHp=0;bossX=280;bossVX=2.1;bossFlash=0;shields=[];shieldElapsed=0;shieldIndex=0;resetBalls();}
 function paint(){ctx.clearRect(0,0,W,H);const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#222c55');grad.addColorStop(1,'#11172e');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);ctx.fillStyle='#f8e7a9';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText(levels[level].opponent+' の守り',W/2,27);
 for(const b of bricks)if(b.hp>0){ctx.fillStyle=b.color;ctx.globalAlpha=b.hp===1&&levels[level].hits===2?.65:1;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.globalAlpha=1;ctx.strokeStyle='#ffffff66';ctx.strokeRect(b.x,b.y,b.w,b.h);}
-if(bossActive){const bw=142,bh=42,by=62;bossX=Math.max(bw/2,Math.min(W-bw/2,bossX));ctx.fillStyle=bossFlash>0?'#fff':'#d85a92';ctx.beginPath();ctx.roundRect(bossX-bw/2,by,bw,bh,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 19px system-ui';ctx.fillText(level===3?'🐉 魔王竜':'👑 '+levels[level].opponent+'ボス',bossX,by+28);ctx.fillStyle='#311b3d';ctx.fillRect(W/2-100,112,200,10);ctx.fillStyle='#ff6f91';ctx.fillRect(W/2-100,112,200*Math.max(0,bossHp/bossMaxHp),10);ctx.strokeStyle='#fff';ctx.strokeRect(W/2-100,112,200,10);}for(const item of items){ctx.fillStyle=item.type==='pierce'?'#c68bff':'#2fe5ac';ctx.beginPath();ctx.arc(item.x,item.y,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10392f';ctx.font='bold 16px system-ui';ctx.fillText(item.type==='pierce'?'貫':'+',item.x,item.y+5);}
+if(bossActive){const bw=142,bh=42,by=62;bossX=Math.max(bw/2,Math.min(W-bw/2,bossX));ctx.fillStyle=bossFlash>0?'#fff':'#d85a92';ctx.beginPath();ctx.roundRect(bossX-bw/2,by,bw,bh,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 19px system-ui';ctx.fillText(level===3?'🐉 魔王竜':'👑 '+levels[level].opponent+'ボス',bossX,by+28);ctx.fillStyle='#311b3d';ctx.fillRect(W/2-100,112,200,10);ctx.fillStyle='#ff6f91';ctx.fillRect(W/2-100,112,200*Math.max(0,bossHp/bossMaxHp),10);ctx.strokeStyle='#fff';ctx.strokeRect(W/2-100,112,200,10);}for(const sh of shields){ctx.fillStyle=sh.hp===2?'#9b85e9':'#6a60a9';ctx.fillRect(sh.x,sh.y,sh.w,sh.h);ctx.strokeStyle='#e6dfff';ctx.strokeRect(sh.x,sh.y,sh.w,sh.h);}for(const item of items){ctx.fillStyle=item.type==='pierce'?'#c68bff':'#2fe5ac';ctx.beginPath();ctx.arc(item.x,item.y,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10392f';ctx.font='bold 16px system-ui';ctx.fillText(item.type==='pierce'?'貫':'+',item.x,item.y+5);}
 ctx.fillStyle='#67e7f3';ctx.beginPath();ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,7);ctx.fill();
 for(const ball of balls){ctx.fillStyle=pierceLeft>0?'#d9a0ff':'#fff7b1';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();}
-if(mode==='paused'){ctx.fillStyle='#0009';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.fillText('一時停止',W/2,H/2);}}
-function show(title,text,button,action){mode='dialog';storyMusicStart();panel.classList.remove('hidden');heading.textContent=title;dialogue.textContent=text;next.textContent=button;next.classList.remove('hidden');next.onclick=action;status.textContent='';paint();}
-function intro(){show(levels[level].name,levels[level].intro,'対戦スタート！',()=>{next.classList.add('hidden');mode='playing';musicStart();status.textContent='ブロックをすべて壊そう！';last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);});}
+if(mode==='countdown'){ctx.fillStyle='#000b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd36b';ctx.font='bold 88px system-ui';ctx.textAlign='center';ctx.fillText(String(countdownValue),W/2,H/2+25);ctx.font='bold 20px system-ui';ctx.fillStyle='#fff';ctx.fillText('まもなく対戦開始！',W/2,H/2+70);}if(mode==='paused'){ctx.fillStyle='#0009';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.fillText('一時停止',W/2,H/2);}}
+const autoButton=document.querySelector('#autoStory'),skipButton=document.querySelector('#skipStory');
+  let autoStory=false,autoTimer=null,voiceToken=0,reading=false;
+  const speechOK='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function stopVoice(){voiceToken++;reading=false;if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null;}if(speechOK)window.speechSynthesis.cancel();}
+  function say(text,name,done){
+    if(!speechOK){done();return;}
+    const clean=text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').trim();
+    if(!clean){done();return;}
+    const u=new SpeechSynthesisUtterance(clean);u.lang='ja-JP';
+    const settings={'トモカ・ジャイアン':[1.65,1.12],'兄':[1,.94],'父':[.7,.88],'母':[1.1,.9],'魔王竜':[.5,.72]};
+    const [pitch,rate]=settings[name]||[1,1];u.pitch=pitch;u.rate=Math.min(10,rate*1.3);
+    const vs=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ja'));
+    if(vs.length)u.voice=vs[(name==='兄'||name==='父'||name==='魔王竜')?Math.min(1,vs.length-1):0];
+    u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
+  }
+  function narrate(){
+    stopVoice();reading=true;musicStop();const token=voiceToken;
+    const raw=heading.textContent.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').trim();
+    const title=raw.replace(/^(第[12]章|最終章|裏ステージ)「(.+)」$/,'$1、$2。');
+    const lines=[title,...dialogue.textContent.split(/\n/)].filter(x=>x.trim());
+    let i=0;
+    function nextLine(){
+      if(token!==voiceToken||!reading)return;
+      if(i>=lines.length){reading=false;if(autoStory&&next.textContent!=='最初から遊ぶ')autoTimer=setTimeout(()=>{if(autoStory&&mode==='dialog')next.onclick();},500);return;}
+      const line=lines[i++].trim(),match=line.match(/^([^「」]{1,20})「(.+)」$/);
+      say(match?match[2]:line,match?match[1]:'',nextLine);
+    }
+    autoTimer=setTimeout(nextLine,180);
+  }
+  autoButton.addEventListener('click',()=>{
+    if(autoStory){autoStory=false;stopVoice();autoButton.textContent='▶スタート（声付き）';return;}
+    autoStory=true;autoButton.textContent='⏹ 自動進行を停止';
+    if(mode!=='dialog')return;
+    if(heading.textContent.includes('プロローグ')){
+      stopVoice();musicStop();const token=voiceToken;
+      say('大魔王、トモカジャイアンの野望。','',()=>{if(autoStory&&token===voiceToken)narrate();});
+    }else narrate();
+  });
+  skipButton.addEventListener('click',()=>{
+    if(mode!=='dialog'||!skipButton.dataset.canSkip)return;
+    stopVoice();musicStop();
+    if(heading.textContent.includes('プロローグ')){level=0;build();ui();}
+    beginCountdown();
+  });
+  function show(title,text,button,action){stopVoice();mode='dialog';storyMusicStart();panel.classList.remove('hidden');heading.textContent=title;dialogue.textContent=text;next.textContent=button;next.classList.toggle('hidden',button==='冒険を始める'||button==='対戦スタート！');next.hidden=button==='冒険を始める'||button==='対戦スタート！';next.onclick=action;skipButton.dataset.canSkip=String(button==='冒険を始める'||button==='対戦スタート！');skipButton.hidden=skipButton.dataset.canSkip!=='true';status.textContent='';paint();if(autoStory)autoTimer=setTimeout(narrate,300);}
+function beginCountdown(){stopVoice();skipButton.hidden=true;
+    if(countdownTimer!==null){clearInterval(countdownTimer);countdownTimer=null;}
+    next.classList.add('hidden');musicStop();cancelAnimationFrame(raf);
+    mode='countdown';countdownValue=3;status.textContent='対戦開始まで 3 秒';paint();
+    countdownTimer=setInterval(()=>{
+      if(mode!=='countdown'){clearInterval(countdownTimer);countdownTimer=null;return;}
+      countdownValue--;
+      if(countdownValue>0){status.textContent='対戦開始まで '+countdownValue+' 秒';paint();return;}
+      clearInterval(countdownTimer);countdownTimer=null;
+      mode='playing';status.textContent='START！ ブロックをすべて壊そう！';
+      musicStart();last=0;paint();raf=requestAnimationFrame(tick);
+    },1000);
+  }
+  function intro(){show(levels[level].name,levels[level].intro,'対戦スタート！',beginCountdown);}
 function stageClear(){effect('clear');bossActive=false;musicStop();cancelAnimationFrame(raf);
 if(level<2){show('🎉 ステージクリア！',levels[level].outro,'次のステージへ',()=>{level++;build();ui();intro();});return;}
 if(level===2&&!continued){show('👑 隠しステージ解放！','ノーコンティニュー達成！\n家族の前に、伝説のドラゴンが現れた！\nドラゴンのブロックは3回当てると壊れる。','裏ステージへ進む',()=>{level=3;build();ui();intro();});return;}
@@ -74,15 +131,31 @@ function addBalls(){
 }
 function tick(t){if(mode!=='playing')return;if(!last)last=t;const dt=Math.min((t-last)/16.6667,1.4);last=t;pierceLeft=Math.max(0,pierceLeft-dt*16.6667);const speed=levels[level].speed;
 if(left)paddle.x-=7*dt;if(right)paddle.x+=7*dt;paddle.x=Math.max(0,Math.min(W-paddle.w,paddle.x));
-if(bossActive){const bw=142,bh=42,by=62;bossX=Math.max(bw/2,Math.min(W-bw/2,bossX));ctx.fillStyle=bossFlash>0?'#fff':'#d85a92';ctx.beginPath();ctx.roundRect(bossX-bw/2,by,bw,bh,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 19px system-ui';ctx.fillText(level===3?'🐉 魔王竜':'👑 '+levels[level].opponent+'ボス',bossX,by+28);ctx.fillStyle='#311b3d';ctx.fillRect(W/2-100,112,200,10);ctx.fillStyle='#ff6f91';ctx.fillRect(W/2-100,112,200*Math.max(0,bossHp/bossMaxHp),10);ctx.strokeStyle='#fff';ctx.strokeRect(W/2-100,112,200,10);}for(const item of items){item.y+=2.4*dt;if(item.y+13>=paddle.y&&item.y-13<=paddle.y+paddle.h&&item.x+13>=paddle.x&&item.x-13<=paddle.x+paddle.w){item.taken=true;effect('item');if(item.type==='pierce'){pierceLeft=2000;status.textContent='🟣 貫通モード！ 2秒間ブロックを突き抜ける！';}else addBalls();}}
+if(bossActive){const bw=142,bh=42,by=62;bossX=Math.max(bw/2,Math.min(W-bw/2,bossX));ctx.fillStyle=bossFlash>0?'#fff':'#d85a92';ctx.beginPath();ctx.roundRect(bossX-bw/2,by,bw,bh,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 19px system-ui';ctx.fillText(level===3?'🐉 魔王竜':'👑 '+levels[level].opponent+'ボス',bossX,by+28);ctx.fillStyle='#311b3d';ctx.fillRect(W/2-100,112,200,10);ctx.fillStyle='#ff6f91';ctx.fillRect(W/2-100,112,200*Math.max(0,bossHp/bossMaxHp),10);ctx.strokeStyle='#fff';ctx.strokeRect(W/2-100,112,200,10);}for(const item of items){item.y+=2.4*dt;if(item.y+13>=paddle.y&&item.y-13<=paddle.y+paddle.h&&item.x+13>=paddle.x&&item.x-13<=paddle.x+paddle.w){item.taken=true;effect('item');if(item.type==='pierce'){pierceLeft=3000;status.textContent='🟣 貫通モード！ 3秒間ブロックを突き抜ける！';}else addBalls();}}
 items=items.filter(item=>!item.taken&&item.y<H+15);
 for(const ball of balls){const oldX=ball.x,oldY=ball.y;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
 if(ball.x-ball.r<0){ball.x=ball.r;ball.vx=Math.abs(ball.vx);}if(ball.x+ball.r>W){ball.x=W-ball.r;ball.vx=-Math.abs(ball.vx);}if(ball.y-ball.r<0){ball.y=ball.r;ball.vy=Math.abs(ball.vy);}
 if(ball.vy>0&&oldY+ball.r<=paddle.y+6&&ball.y+ball.r>=paddle.y&&ball.x+ball.r>=paddle.x&&ball.x-ball.r<=paddle.x+paddle.w){const offset=Math.max(-.95,Math.min(.95,(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2)));ball.vx=speed*offset*.95;ball.vy=-Math.sqrt(Math.max(speed*speed*.5,speed*speed-ball.vx*ball.vx));ball.y=paddle.y-ball.r;effect('paddle');}
-for(const b of bricks){if(b.hp<=0)continue;if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){b.hp--;effect('hit');if(b.hp===0){remaining--;score+=10;dropCount++;ui();if(Math.random()<.07)items.push({x:b.x+b.w/2,y:b.y+b.h/2,taken:false,type:Math.random()<(2/7)?'pierce':'multi'});}const side=oldX+ball.r<=b.x||oldX-ball.r>=b.x+b.w;if(pierceLeft<=0){if(pierceLeft<=0){if(side)ball.vx=-ball.vx;else ball.vy=-ball.vy;break;}}}}
+if(bossActive){for(const sh of shields){if(sh.hp<=0)continue;
+    if(ball.x+ball.r>sh.x&&ball.x-ball.r<sh.x+sh.w&&ball.y+ball.r>sh.y&&ball.y-ball.r<sh.y+sh.h){
+      sh.hp--;effect('hit');if(pierceLeft<=0){const side=oldX+ball.r<=sh.x||oldX-ball.r>=sh.x+sh.w;if(side)ball.vx=-ball.vx;else ball.vy=-ball.vy;break;}
+    }
+  }}
+  for(const b of bricks){if(b.hp<=0)continue;if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){b.hp--;effect('hit');if(b.hp===0){remaining--;score+=10;dropCount++;ui();if(Math.random()<.13)items.push({x:b.x+b.w/2,y:b.y+b.h/2,taken:false,type:Math.random()<(3/13)?'pierce':'multi'});}const side=oldX+ball.r<=b.x||oldX-ball.r>=b.x+b.w;if(pierceLeft<=0){if(pierceLeft<=0){if(side)ball.vx=-ball.vx;else ball.vy=-ball.vy;break;}}}}
 }
-if(remaining===0&&!bossActive){bossActive=true;bossMaxHp=bossHp=8+level*3;bossX=W/2;bossVX=2.1+level*.35;status.textContent=level===2?'母「ここからが本番よ！ お茶は冷めないうちにね」':'家族「ボス戦だよ！ あわてずパドルを合わせて！」';}
-if(bossActive){bossX+=bossVX*dt;if(bossX<80||bossX>W-80)bossVX*=-1;bossFlash=Math.max(0,bossFlash-dt*16.6667);for(const ball of balls){const bw=142,bh=42,by=62;if(ball.x+ball.r>bossX-bw/2&&ball.x-ball.r<bossX+bw/2&&ball.y+ball.r>by&&ball.y-ball.r<by+bh&&ball.vy<0){ball.vy=Math.abs(ball.vy);ball.y=by+bh+ball.r;bossFlash=130;bossHp--;score+=25;effect('hit');const cheers=[['兄「いいぞ！ あとでゼリーを分けてあげる！」','父「いい当たりだ！ 麺の湯切りよりキレがある！」'],['母「その調子！ ボールから目を離さないでね」','兄「ボスもびっくりしてる！ たぶん！」'],['父「母さん、強いな……鍋の火力みたいだ！」','兄「応援してるよ！ プリンは勝手に食べないでね！」'],['母「みんなでいけば大丈夫。呼吸を合わせて！」','父「魔王竜にも食後の皿洗いを頼もう！」']];status.textContent=cheers[level][Math.floor(Math.random()*cheers[level].length)];if(bossHp<=0){paint();stageClear();return;}}}}
+shields=shields.filter(sh=>sh.hp>0);
+  if(remaining===0){paint();stageClear();return;}
+  if(bossActive){
+    shieldElapsed+=dt*16.6667;
+    // A protective wall grows slowly in front of the boss, up to 12 blocks.
+    if(shieldElapsed>=4500&&shields.length<12){
+      shieldElapsed=0;
+      const positions=[];
+      for(let row=0;row<2;row++)for(let col=0;col<6;col++)positions.push({x:76+col*69,y:146+row*27});
+      const free=positions.filter(pos=>!shields.some(sh=>sh.x===pos.x&&sh.y===pos.y));
+      if(free.length){const pos=free[Math.floor(Math.random()*free.length)];shields.push({...pos,w:60,h:20,hp:2});status.textContent='🛡️ ボスが防御ブロックを作った！';}
+    }
+    bossX+=bossVX*dt;if(bossX<80||bossX>W-80)bossVX*=-1;bossFlash=Math.max(0,bossFlash-dt*16.6667);for(const ball of balls){const bw=142,bh=42,by=62;if(ball.x+ball.r>bossX-bw/2&&ball.x-ball.r<bossX+bw/2&&ball.y+ball.r>by&&ball.y-ball.r<by+bh&&ball.vy<0){ball.vy=Math.abs(ball.vy);ball.y=by+bh+ball.r;bossFlash=130;bossHp--;score+=25;effect('hit');const cheers=[['兄「いいぞ！ あとでゼリーを分けてあげる！」','父「いい当たりだ！ 麺の湯切りよりキレがある！」'],['母「その調子！ ボールから目を離さないでね」','兄「ボスもびっくりしてる！ たぶん！」'],['父「母さん、強いな……鍋の火力みたいだ！」','兄「応援してるよ！ プリンは勝手に食べないでね！」'],['母「みんなでいけば大丈夫。呼吸を合わせて！」','父「魔王竜にも食後の皿洗いを頼もう！」']];status.textContent=cheers[level][Math.floor(Math.random()*cheers[level].length)];if(bossHp<=0){paint();stageClear();return;}}}}
 balls=balls.filter(ball=>ball.y-ball.r<=H);
 if(balls.length===0){lives--;effect('miss');ui();if(lives===0){paint();lose();return;}resetBalls();status.textContent=bossActive?'父「大丈夫、次はパドルで受け止めよう！」 ミス！ 残りライフ '+lives:'ミス！ 残りライフ '+lives;}
 paint();raf=requestAnimationFrame(tick);}
